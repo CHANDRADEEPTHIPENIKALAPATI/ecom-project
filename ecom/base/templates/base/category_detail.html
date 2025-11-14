@@ -1,0 +1,38 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h2 class="welcome-text">{{ category.name }} Plants</h2>
+
+    <div class="plant-list-horizontal">
+        {% for plant in plants %}
+        <div class="plant-card-horizontal">
+            <img src="{{ plant.image.url }}" alt="{{ plant.name }}"
+                 style="width: 200px; height: 200px; object-fit: cover; border-radius: 8px; margin-right: 20px;">
+
+            <div class="plant-info">
+                <h3>{{ plant.name }}</h3>
+                <p><strong>Price:</strong> ₹{{ plant.price }}</p>
+                <p><strong>Description:</strong> {{ plant.description }}</p>
+                <p><strong>Size:</strong> {{ plant.size }}</p>
+                <p><strong>Level:</strong> {{ plant.level }}</p>
+                <p><strong>Type:</strong> {{ plant.type }}</p>
+            <div class="plant-buttons">
+                    <form method="post" action="{% url 'add_to_cart' plant.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-add">Add to Cart</button>
+                    </form>
+
+                    <form method="post" action="{% url 'place_order' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                        <button type="submit" class="btn-buy">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

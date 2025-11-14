@@ -1,0 +1,137 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Shop - Home</title>
+    <link rel="stylesheet" href="{% static 'base/css/style.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .topbar {
+            background-color: #2d572c;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .topbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .topbar .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2d572c;
+        }
+
+        .category-grid, .plant-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .category-card, .plant-card {
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+            background-color: white;
+        }
+
+        .category-card:hover, .plant-card:hover {
+            transform: scale(1.05);
+        }
+
+        .category-image, .plant-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .category-name, .plant-name {
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .no-plants {
+            text-align: center;
+            color: gray;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <div class="topbar">
+        <div class="logo">🌿 Plant Store</div>
+        <div class="nav-links">
+            <a href="{% url 'homepage' %}">Home</a>
+            <a href="{% url 'cart' %}">Cart</a>
+            <a href="{%url 'my_orders' %}">My_Orders</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+env/
+__pycache__/
+*.pyc
+.idea/
+
+    <!-- Welcome Message -->
+    <h1>Welcome, {{ user.username }}!</h1>
+
+    <!-- Categories -->
+    <h2>Categories</h2>
+    <div class="category-grid">
+        {% for category in categories %}
+       <a href="{% url 'category_detail' category.id %}">
+
+            <div class="category-card">
+                {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-image">
+                {% else %}
+                    <img src="{% static 'base/images/default.jpg' %}" alt="No Image" class="category-image">
+                {% endif %}
+                <div class="category-name">{{ category.name }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Plants -->
+
+</body>
+</html>

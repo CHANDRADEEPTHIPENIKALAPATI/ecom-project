@@ -1,0 +1,27 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Order Placed Successfully!</h2>
+
+<h3>Order Summary</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Plant Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+    {% for item in order_items %}
+    <tr>
+        <td>{{ item.plant.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>₹{{ item.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><strong>Total Price: ₹{{ order.total_price }}</strong></p>
+<br>
+<a href="{% url 'homepage' %}" class="btn">Continue Shopping</a>
+{% endblock %}

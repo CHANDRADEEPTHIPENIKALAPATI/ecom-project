@@ -1,0 +1,40 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h2>Your Cart</h2>
+
+    {% if items %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 10px;">Plant</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">Quantity</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">Price (₹)</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">Total (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 10px;">{{ item.plant.name }}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">{{ item.quantity }}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">₹{{ item.plant.price }}</td>
+                <td style="border: 1px solid #ddd; padding: 10px;">₹{{ item.plant.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="margin-top: 20px;">Total: ₹{{ total }}</h3>
+
+    <form method="POST" action="{% url 'place_order' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-buy">Place Order</button>
+    </form>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<h2>My Orders</h2>
+
+{% if orders %}
+    {% for order in orders %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+            <strong>Order Date:</strong> {{ order.created_at|date:"d M Y H:i" }}<br>
+            <strong>Order Items:</strong>
+            <ul>
+                {% for item in order.items.all %}
+                    <li>
+
+                        {{ item.plant.name }} - ₹{{ item.plant.price }} * {{ item.quantity }} = ₹{{ item.quantity|floatformat:0|add:item.plant.price }}
+                    </li>
+                {% endfor %}
+            </ul>
+            <p><strong>Status:</strong> {{ order.status }}</p>
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You have no completed orders.</p>
+{% endif %}
+{% endblock %}
